@@ -1,4 +1,5 @@
 console.log("helloWorld")
+
 var humanScore = 0
 var computerScore = 0
 
@@ -14,7 +15,11 @@ function getHumanChoice(){
     return userInput
 }
 
-function playRound(humanChoice, computerChoice){
+//playRound(humanSelection, computerSelection)
+
+function playGame(){
+
+    function playRound(humanChoice, computerChoice){
     humanChoice = humanChoice.toLowerCase()
 
     if (humanChoice === computerChoice){return console.log("It's a tie!")}
@@ -46,10 +51,14 @@ function playRound(humanChoice, computerChoice){
         }
     }
 }
+    for (i = 1; i <= 5; i += 1){
+        var humanSelection = getHumanChoice()
+        var computerSelection = getComputerChoice()
+        playRound(humanSelection, computerSelection)
+    
+    }
+}
 
-const humanSelection = getHumanChoice()
-const computerSelection = getComputerChoice()
-
-playRound(humanSelection, computerSelection)
+playGame()
 console.log("Human: " + humanScore)
 console.log("Computer: " + computerScore)
